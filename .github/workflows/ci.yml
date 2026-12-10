@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    name: ${{ matrix.bridge }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        bridge: [VaultCore, BedrockEconomy]
+    defaults:
+      run:
+        working-directory: ${{ matrix.bridge }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout plugin builder
+        uses: actions/checkout@v4
+        with:
+          repository: presentkim-pm/plugin-template
+          ref: main
+          path: .plugin-builder
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: phar, tokenizer, zlib, yaml
+          ini-values: phar.readonly=0
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist --ignore-platform-req='ext-*'
+
+      - name: Static analysis
+        run: composer analyse
+
+      # the phar with await-generator bundled and shaded, the same as the release
+      - name: Build plugin
+        run: php -d phar.readonly=0 ../.plugin-builder/build/build-plugin.php . --out ../.releases
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PaymentPool${{ matrix.bridge }}
+          path: .releases/*.phar
+          if-no-files-found: error
+          include-hidden-files: true

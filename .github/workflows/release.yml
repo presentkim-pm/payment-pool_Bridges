@@ -1,0 +1,49 @@
+# A tag builds every bridge and attaches the phars to the GitHub release of the tag
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout plugin builder
+        uses: actions/checkout@v4
+        with:
+          repository: presentkim-pm/plugin-template
+          ref: main
+          path: .plugin-builder
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: phar, tokenizer, zlib, yaml
+          ini-values: phar.readonly=0
+          coverage: none
+          tools: composer:v2
+
+      - name: Build every bridge
+        run: |
+          for bridge in VaultCore BedrockEconomy; do
+            (cd "$bridge" \
+              && composer install --no-interaction --no-progress --prefer-dist --no-dev --ignore-platform-req='ext-*' \
+              && php -d phar.readonly=0 ../.plugin-builder/build/build-plugin.php . --out ../.releases)
+          done
+
+      - uses: ncipollo/release-action@v1
+        with:
+          tag: ${{ github.ref_name }}
+          artifacts: .releases/*.phar
+          allowUpdates: true
+          replacesArtifacts: true
+          omitBodyDuringUpdate: true
+          omitNameDuringUpdate: true
