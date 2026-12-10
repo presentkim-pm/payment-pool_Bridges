@@ -33,7 +33,7 @@ jobs:
 
       - name: Build every bridge
         run: |
-          for bridge in VaultCore BedrockEconomy; do
+          for bridge in VaultCore BedrockEconomy EconomyAPI; do
             (cd "$bridge" \
               && composer install --no-interaction --no-progress --prefer-dist --no-dev --ignore-platform-req='ext-*' \
               && php -d phar.readonly=0 ../.plugin-builder/build/build-plugin.php . --out ../.releases)
