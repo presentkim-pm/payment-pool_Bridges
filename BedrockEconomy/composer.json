@@ -1,6 +1,6 @@
 {
   "name": "presentkim/payment-pool-bedrockeconomy",
-  "description": "PaymentPool bridge for BedrockEconomy",
+  "description": "payment-pool bridge for BedrockEconomy",
   "type": "project",
   "license": "MIT",
   "require": {

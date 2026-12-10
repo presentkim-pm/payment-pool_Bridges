@@ -35,19 +35,19 @@ use pocketmine\Server;
 use Throwable;
 
 /**
- * The PaymentPool driver protocol (version 1) for BedrockEconomy 4.x (cooldogepm/BedrockEconomy).
+ * The payment-pool driver protocol (version 1) for BedrockEconomy 4.x (cooldogepm/BedrockEconomy).
  *
  * BedrockEconomy has a single currency, used with the bare id `bedrockeconomy`. Amounts are whole units: the decimal
  * part of a balance is neither read nor changed. Accounts are found by XUID or name, so an account without a XUID works.
  *
  * When another plugin cancels BedrockEconomy's TransactionSubmitEvent, BedrockEconomy calls neither callback, so the
- * payment never finishes: PaymentPool users who allow that should wrap the payment in a timeout.
+ * payment never finishes: payment-pool users who allow that should wrap the payment in a timeout.
  */
 final class BedrockEconomyDriver{
     public const PROTOCOL = 1;
     public const NAME = "bedrockeconomy";
 
-    /** The PaymentError codes of PaymentPool */
+    /** The PaymentError codes of payment-pool */
     private const ERROR_OTHER = 0;
     private const ERROR_INSUFFICIENT_FUNDS = 1;
     private const ERROR_ACCOUNT_NOT_FOUND = 2;

@@ -1,6 +1,6 @@
 {
   "name": "presentkim/payment-pool-vaultcore",
-  "description": "PaymentPool bridge for VaultCore",
+  "description": "payment-pool bridge for VaultCore",
   "type": "project",
   "license": "MIT",
   "require": {

@@ -5,6 +5,6 @@ src-namespace-prefix: kim\present\paymentbridge\economyapi
 version: 1.0.0
 api: [ 5.0.0 ]
 author: PresentKim
-description: Connects EconomyAPI to plugins that pay with PaymentPool (id economyapi)
+description: Connects EconomyAPI to plugins that use the payment-pool library (id economyapi)
 depend: [ EconomyAPI ]
 ...

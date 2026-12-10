@@ -42,7 +42,7 @@ use SOFe\AwaitGenerator\Await;
 use Throwable;
 
 /**
- * The PaymentPool driver protocol (version 1) for VaultCore (RICHMCBE/vaultcore).
+ * The payment-pool driver protocol (version 1) for VaultCore (RICHMCBE/vaultcore).
  *
  * Every asset is a currency, chosen by its id or its name (`vaultcore.gold`, `vaultcore.골드`); the bare `vaultcore` is
  * the default asset. Assets registered at runtime work as soon as VaultCore knows them. VaultCore keys vaults by XUID,
@@ -53,7 +53,7 @@ final class VaultCoreDriver{
     public const PROTOCOL = 1;
     public const NAME = "vaultcore";
 
-    /** The PaymentError codes of PaymentPool */
+    /** The PaymentError codes of payment-pool */
     private const ERROR_OTHER = 0;
     private const ERROR_INSUFFICIENT_FUNDS = 1;
     private const ERROR_ACCOUNT_NOT_FOUND = 2;

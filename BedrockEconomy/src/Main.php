@@ -36,7 +36,7 @@ final class Main extends PluginBase{
     }
 
     /**
-     * Found by PaymentPool (presentkim/payment-pool) in every plugin that uses it
+     * Found by the payment-pool library (presentkim/payment-pool) bundled in every plugin that uses it
      *
      * @return list<object>
      */

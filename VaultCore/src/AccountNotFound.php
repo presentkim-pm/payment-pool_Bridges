@@ -28,6 +28,6 @@ namespace kim\present\paymentbridge\vaultcore;
 
 use RuntimeException;
 
-/** @internal the account has no vault, reported to PaymentPool as ACCOUNT_NOT_FOUND */
+/** @internal the account has no vault, reported to payment-pool as ACCOUNT_NOT_FOUND */
 final class AccountNotFound extends RuntimeException{
 }

@@ -33,7 +33,7 @@ use onebone\economyapi\EconomyAPI;
 use pocketmine\Server;
 
 /**
- * The PaymentPool driver protocol (version 1) for EconomyAPI (onebone/EconomyS) and its PocketMine-MP 5 forks.
+ * The payment-pool driver protocol (version 1) for EconomyAPI (onebone/EconomyS) and its PocketMine-MP 5 forks.
  *
  * Only the calls that every EconomyAPI version shares are used: myMoney(), addMoney(), reduceMoney() and
  * getMonetaryUnit() with the player name and the amount. EconomyAPI is synchronous, so every operation answers at once.
@@ -48,7 +48,7 @@ final class EconomyAPIDriver{
     public const PROTOCOL = 1;
     public const NAME = "economyapi";
 
-    /** The PaymentError codes of PaymentPool */
+    /** The PaymentError codes of payment-pool */
     private const ERROR_OTHER = 0;
     private const ERROR_INSUFFICIENT_FUNDS = 1;
     private const ERROR_ACCOUNT_NOT_FOUND = 2;

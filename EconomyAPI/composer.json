@@ -1,6 +1,6 @@
 {
   "name": "presentkim/payment-pool-economyapi",
-  "description": "PaymentPool bridge for EconomyAPI",
+  "description": "payment-pool bridge for EconomyAPI",
   "type": "project",
   "license": "GPL-3.0-or-later",
   "require": {
