@@ -36,6 +36,7 @@ economy plugin stays in the bridge and never reaches the phars of the plugins th
 |-----------------------------|-----------------------------------------------------------------|----------------------------------------------|
 | `PaymentPoolVaultCore`      | [VaultCore](https://github.com/RICHMCBE/vaultcore) (needs XuidCore) | `vaultcore` (default asset), `vaultcore.<asset id or name>` |
 | `PaymentPoolBedrockEconomy` | [BedrockEconomy](https://github.com/cooldogepm/BedrockEconomy) 4.x | `bedrockeconomy`                             |
+| `PaymentPoolEconomyAPI`     | [EconomyAPI](https://github.com/onebone/EconomyS) and its PocketMine-MP 5 forks | `economyapi`                    |
 
 -----
 
@@ -59,6 +60,10 @@ economy plugin stays in the bridge and never reaches the phars of the plugins th
   shares them (MySQL and StarGate).
 - **BedrockEconomy** : amounts are whole units; the decimal part of a balance is left untouched. If another plugin
   cancels BedrockEconomy's `TransactionSubmitEvent`, BedrockEconomy never answers and the payment does not finish.
+- **EconomyAPI** : the original EconomyAPI has no PocketMine-MP 5 release; the bridge works with the forks that keep its
+  API (`myMoney()`, `addMoney()`, `reduceMoney()`). Amounts are whole units, a balance with a fraction is rounded down.
+  EconomyAPI has no transfer, so the bridge reduces one account and adds to the other in the same tick, and gives the
+  money back if the second step fails.
 
 -----
 
@@ -73,7 +78,9 @@ economy plugins are welcome; give a bridge the license its economy plugin requir
 
 ## 📜 License
 
-Distributed under the **MIT License**. See [LICENSE][license-url] for more information.
+Distributed under the **MIT License**. See [LICENSE][license-url] for more information. The EconomyAPI bridge is
+licensed under the **GPL-3.0** like EconomyAPI itself, see [EconomyAPI/LICENSE](EconomyAPI/LICENSE); its license stays
+in that bridge and does not reach the plugins that pay through it.
 
 The provider scripts of PaymentPool 1 (PocketMine-MP 3 and 4) are kept on the
 [`legacy/pmmp-5.44`](https://github.com/presentkim-pm/payment-pool_Bridges/tree/legacy/pmmp-5.44) branch.
