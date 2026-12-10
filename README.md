@@ -78,9 +78,17 @@ economy plugins are welcome; give a bridge the license its economy plugin requir
 
 ## 📜 License
 
-Distributed under the **MIT License**. See [LICENSE][license-url] for more information. The EconomyAPI bridge is
-licensed under the **GPL-3.0** like EconomyAPI itself, see [EconomyAPI/LICENSE](EconomyAPI/LICENSE); its license stays
-in that bridge and does not reach the plugins that pay through it.
+Each bridge carries its own license file, which is also packed into its phar:
+
+| Bridge           | License                                          | Notices                                                                |
+|------------------|--------------------------------------------------|------------------------------------------------------------------------|
+| VaultCore        | MIT, [VaultCore/LICENSE](VaultCore/LICENSE)       |                                                                        |
+| BedrockEconomy   | MIT, [BedrockEconomy/LICENSE](BedrockEconomy/LICENSE) | [BedrockEconomy (MIT)](BedrockEconomy/LICENSE-THIRD-PARTY.md)     |
+| EconomyAPI       | GPL-3.0-or-later, [EconomyAPI/LICENSE](EconomyAPI/LICENSE) | [EconomyAPI (GPL-3.0)](EconomyAPI/LICENSE-THIRD-PARTY.md)    |
+
+The EconomyAPI bridge follows EconomyAPI's GPL-3.0; its license stays in that bridge and does not reach the plugins that
+pay through it. Everything else in this repository is under the MIT License, see [LICENSE][license-url]. The phar of the
+VaultCore bridge also bundles await-generator, whose license the builder adds under `licenses/`.
 
 The provider scripts of PaymentPool 1 (PocketMine-MP 3 and 4) are kept on the
 [`legacy/pmmp-5.44`](https://github.com/presentkim-pm/payment-pool_Bridges/tree/legacy/pmmp-5.44) branch.
