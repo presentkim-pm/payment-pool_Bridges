@@ -1,0 +1,10 @@
+---
+name: PaymentPoolVaultCore
+main: kim\present\paymentbridge\vaultcore\Main
+src-namespace-prefix: kim\present\paymentbridge\vaultcore
+version: 1.0.0
+api: [ 5.0.0 ]
+author: PresentKim
+description: Connects VaultCore to plugins that pay with PaymentPool (ids vaultcore and vaultcore.<asset>)
+depend: [ VaultCore, XuidCore ]
+...
