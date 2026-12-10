@@ -1,0 +1,26 @@
+{
+  "name": "presentkim/payment-pool-bedrockeconomy",
+  "description": "PaymentPool bridge for BedrockEconomy",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": "^8.4"
+  },
+  "require-dev": {
+    "axolotl-pm/pocketmine-mp": "^5.51",
+    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan-strict-rules": "^2.0",
+    "symfony/yaml": "^7.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "kim\\present\\paymentbridge\\bedrockeconomy\\": "src/"
+    }
+  },
+  "scripts": {
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+  },
+  "config": {
+    "sort-packages": true
+  }
+}
