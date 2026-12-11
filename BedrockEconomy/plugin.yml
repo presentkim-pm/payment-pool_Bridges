@@ -2,7 +2,7 @@
 name: PaymentPoolBedrockEconomy
 main: kim\present\paymentbridge\bedrockeconomy\Main
 src-namespace-prefix: kim\present\paymentbridge\bedrockeconomy
-version: 1.0.0
+version: 1.0.1
 api: [ 5.0.0 ]
 author: PresentKim
 description: Connects BedrockEconomy to plugins that use the payment-pool library (id bedrockeconomy)
